@@ -121,6 +121,9 @@ public class CollisionManager : MonoBehaviour
     {
         canTakeDamage = false;
         characterPortrait.sprite = Resources.Load<Sprite>("Art/CharacterPortraits/Surprised");
+        Debug.Log("Player is now invincible for 2 seconds.");
+        Debug.Log(characterPortrait.sprite.name);
+        Debug.Log(characterPortrait.sprite.name);
         Invoke(nameof(DeactivateInvincibility), 2f);
     }
 

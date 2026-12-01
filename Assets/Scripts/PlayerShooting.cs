@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class PlayerShooting : MonoBehaviour
@@ -13,6 +14,9 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] private float bulletRate = 0.25f;
     [SerializeField] private int bulletDamage = 1;
 
+    [Header("HUD Settings")]
+    [SerializeField] private TextMeshProUGUI bulletAmountText;
+
     private Transform bulletSpawnPoint;
 
     private ObjectPool bulletPool;
@@ -23,6 +27,8 @@ public class PlayerShooting : MonoBehaviour
     {
         bulletSpawnPoint = transform.Find("ShootPoint");
         bulletPool = GetComponent<ObjectPool>();
+        bulletAmountText.text = currentAmmo.ToString("00");
+
     }
 
 
@@ -46,7 +52,11 @@ public class PlayerShooting : MonoBehaviour
         {
             lastShotTime = Time.time;
 
-            if(!infiniteAmmo)currentAmmo--;
+            if(!infiniteAmmo)
+            {
+                currentAmmo--;
+                bulletAmountText.text = currentAmmo.ToString("00");
+            }
 
             GameObject bullet = bulletPool.GetObjectFromPool();
             bullet.transform.position = bulletSpawnPoint.position;
