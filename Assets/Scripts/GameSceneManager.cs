@@ -33,6 +33,7 @@ public class GameSceneManager : MonoBehaviour
 
     public void ReloadCurrentScene()
     {
+        restartTime();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -61,7 +62,7 @@ public class GameSceneManager : MonoBehaviour
     public void ResumeGame()
     {
         isPaused = false;
-        Time.timeScale = 1f;
+        restartTime();
         pauseMenu.SetActive(false);
     }
 
@@ -71,6 +72,18 @@ public class GameSceneManager : MonoBehaviour
             ResumeGame();
         else
             PauseGame();
+    }
+
+    public void QuitGame()
+    {
+        restartTime();
+        Debug.Log("Quitting game...");
+        //Todo: Implement quitting logic for different platforms
+    }
+
+    private void restartTime()
+    {
+        Time.timeScale = 1f;
     }
 
 

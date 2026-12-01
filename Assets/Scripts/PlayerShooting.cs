@@ -16,6 +16,7 @@ public class PlayerShooting : MonoBehaviour
 
     [Header("HUD Settings")]
     [SerializeField] private TextMeshProUGUI bulletAmountText;
+    [SerializeField] private AudioClip shootingAudioClip;
 
     private Transform bulletSpawnPoint;
 
@@ -27,7 +28,7 @@ public class PlayerShooting : MonoBehaviour
     {
         bulletSpawnPoint = transform.Find("ShootPoint");
         bulletPool = GetComponent<ObjectPool>();
-        bulletAmountText.text = currentAmmo.ToString("00");
+        ReloadHUD();
 
     }
 
@@ -55,12 +56,13 @@ public class PlayerShooting : MonoBehaviour
             if(!infiniteAmmo)
             {
                 currentAmmo--;
-                bulletAmountText.text = currentAmmo.ToString("00");
+                ReloadHUD();
             }
 
+            AudioSource.PlayClipAtPoint(shootingAudioClip, transform.position,1F);
             GameObject bullet = bulletPool.GetObjectFromPool();
             bullet.transform.position = bulletSpawnPoint.position;
-            bullet.transform.rotation = bulletSpawnPoint.rotation;
+            bullet.transform.rotation = transform.rotation;
 
             Rigidbody bulletRigidBody = bullet.GetComponent<Rigidbody>();
 
@@ -75,6 +77,11 @@ public class PlayerShooting : MonoBehaviour
     public void AddBullets(int bullets)
     {
         currentAmmo += bullets;
+        ReloadHUD();
     }
 
+    private void ReloadHUD()
+    {
+        bulletAmountText.text = currentAmmo.ToString("00");
+    }
 }

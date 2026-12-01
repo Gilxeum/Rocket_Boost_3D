@@ -47,16 +47,26 @@ public class HealthManager : MonoBehaviour
 
     private void Die()
     { 
-        Debug.Log(name + " has died.");
-        if (name != "Player")
+        if(gameObject.CompareTag("Player"))
         {
+            Debug.Log("Player has died.");
+            Invoke(nameof(ReloadCurrentScene), 3f);
+        }
+        else
+        {
+            Debug.Log(name + " has been destroyed.");
             if (deathParticle != null)
             {
-                deathParticle.transform.SetParent(null);
+                deathParticle.transform.parent = null;
                 deathParticle.Play();
             }
             Destroy(gameObject);
         }
+    }
+
+    private void ReloadCurrentScene()
+    {
+        GameSceneManager.Instance.ReloadCurrentScene();
     }
 
 }

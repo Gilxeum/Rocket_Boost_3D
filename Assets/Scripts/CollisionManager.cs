@@ -102,7 +102,7 @@ public class CollisionManager : MonoBehaviour
 
     private void TakeDamage() 
     {
-        healthManager.TakeDamage(30);
+        healthManager.TakeDamage(25);
         if (healthManager.currentHealth != 0)
         {
             InvokeRepeating(nameof(ToggleVisibility), 0, 0.1f);
