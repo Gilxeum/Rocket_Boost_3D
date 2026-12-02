@@ -26,6 +26,21 @@ public class GameSceneManager : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        pauseMenu = GameObject.FindGameObjectWithTag("PauseMenu");
+        pauseMenu.SetActive(false);
+    }
+
     public void LoadScene(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
@@ -46,11 +61,12 @@ public class GameSceneManager : MonoBehaviour
         }
     }
 
-
     private void Start()
     {
         pauseMenu.SetActive(false);
     }
+
+
 
     public void PauseGame()
     {

@@ -11,11 +11,13 @@ TagManager:
   - HealingBox
   - AmmoBox
   - Enemy
+  - PauseMenu
+  - Obstacle
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - PauseMenu
   - Water
   - UI
   - 

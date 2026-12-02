@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 1543988444585678798}
   - component: {fileID: 6960188771792918410}
   - component: {fileID: 3054214406840594054}
+  - component: {fileID: 7813762404738938548}
   m_Layer: 0
   m_Name: UFO_Color3
   m_TagString: Enemy
@@ -128,6 +129,7 @@ Transform:
   - {fileID: 4669948651678066618}
   - {fileID: 1757763739101573047}
   - {fileID: 3019242209282388362}
+  - {fileID: 421279607455827979}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3641633117498155780
@@ -200,7 +202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ef8ca3f9475b0b4c9eb7fc142096e7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
-  maxHealth: 40
+  maxHealth: 50
   deathParticle: {fileID: 0}
   name: 
 --- !u!65 &3054214406840594054
@@ -224,6 +226,23 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 10.53608, y: 5.74505, z: 10.565605}
   m_Center: {x: 0, y: 0.29690337, z: 0}
+--- !u!114 &7813762404738938548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1039668780847461915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b637fec5705298546888499c63d5d725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyShoot
+  bulletPrefab: {fileID: 8489818951931819000, guid: 76d6965a82c700547ac9c860a6e92ca9, type: 3}
+  detectionRange: 10.33
+  shootInterval: 2
+  gunHolder: {fileID: 3827111119673970484}
+  shootPoint: {fileID: 421279607455827979}
 --- !u!1 &3662395286003109705
 GameObject:
   m_ObjectHideFlags: 0
@@ -2793,6 +2812,37 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!1 &5463117122168725800
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 421279607455827979}
+  m_Layer: 0
+  m_Name: ShootPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &421279607455827979
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5463117122168725800}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -9.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 371113297632144545}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5606597535418406406
 GameObject:
   m_ObjectHideFlags: 0

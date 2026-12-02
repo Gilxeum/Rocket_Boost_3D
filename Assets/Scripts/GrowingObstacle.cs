@@ -14,5 +14,8 @@ public class GrowingObstacle : MonoBehaviour
             .SetLoops(-1,LoopType.Yoyo);
     }
 
-    
+    private void OnDestroy()
+    {
+        transform.DOKill();
+    }
 }

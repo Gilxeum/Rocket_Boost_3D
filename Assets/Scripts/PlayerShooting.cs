@@ -59,7 +59,7 @@ public class PlayerShooting : MonoBehaviour
                 ReloadHUD();
             }
 
-            AudioSource.PlayClipAtPoint(shootingAudioClip, transform.position,1F);
+            GetComponent<AudioSource>().PlayOneShot(shootingAudioClip);
             GameObject bullet = bulletPool.GetObjectFromPool();
             bullet.transform.position = bulletSpawnPoint.position;
             bullet.transform.rotation = transform.rotation;

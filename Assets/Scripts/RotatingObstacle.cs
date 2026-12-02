@@ -14,5 +14,9 @@ public class RotatingObstacle : MonoBehaviour
         
     }
 
-    
+    private void OnDestroy()
+    {
+        transform.DOKill();
+    }
+
 }

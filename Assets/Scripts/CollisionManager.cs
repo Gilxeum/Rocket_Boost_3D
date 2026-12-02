@@ -100,8 +100,9 @@ public class CollisionManager : MonoBehaviour
         
     }
 
-    private void TakeDamage() 
+    public void TakeDamage() 
     {
+        if(!canTakeDamage) return;
         healthManager.TakeDamage(25);
         if (healthManager.currentHealth != 0)
         {

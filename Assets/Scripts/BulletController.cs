@@ -45,14 +45,13 @@ public class BulletController : MonoBehaviour
             break;
             case "Enemy":
                 other.GetComponent<HealthManager>().TakeDamage(20);
-                Debug.Log("Enemy hit! 20 damage dealt.");
                 break;
             case "Player":
-                other.GetComponent<HealthManager>().TakeDamage(25);
-                Debug.Log("Player hit! 25 damage dealt.");
+                other.GetComponent<CollisionManager>().TakeDamage();
                 break;
             default:
-            break; 
+            case "Explosion":
+                break; 
         }
 
         

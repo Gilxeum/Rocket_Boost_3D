@@ -1,4 +1,6 @@
 
+using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -18,6 +20,8 @@ public class CameraManager : MonoBehaviour
 
     private float healthPercentage = 1f;
 
+    private Coroutine blinkCoroutine;
+
     private void Awake()
     {
         character = GameObject.FindGameObjectWithTag("Player");
@@ -27,7 +31,7 @@ public class CameraManager : MonoBehaviour
 
 
 
-        vignette.intensity.value = 1f;
+        vignette.intensity.value = 0f;
         vignette.color.value = Color.red;
     }
 
@@ -44,41 +48,38 @@ public class CameraManager : MonoBehaviour
     private void UpdateCamera(int newHealth)
     {
         healthPercentage = Mathf.Clamp01(newHealth / 100f);
-    }
-
-    private void Update()
-    {
-        if (healthPercentage > 0.5f)
+        if (healthPercentage <= 0.5f)
         {
+            if (blinkCoroutine == null)
+                blinkCoroutine = StartCoroutine(BlinkVignette());
+        }
+        else
+        {
+            if (blinkCoroutine != null)
+            {
+                StopCoroutine(blinkCoroutine);
+                blinkCoroutine = null;
+            }
+
             vignette.intensity.value = 0f;
-            return;
         }
 
-        Debug.Log("Health Percentage: " + healthPercentage);
-
-        // Cuanto menos vida, mayor intensidad mínima
-        float damage = 1f - (healthPercentage / 0.5f);
-
-        // Cuanto menos vida, más rápido parpadea
-        float currentBlinkSpeed = Mathf.Lerp(1f, 4f, damage);
-
-        // Oscilación entre 0 y 1
-        float blink = Mathf.PingPong(
-            Time.time * currentBlinkSpeed,
-            1f
-        );
-
-        // Intensidad progresiva según la vida
-        float currentMaxIntensity = Mathf.Lerp(
-            minIntensity,
-            maxIntensity,
-            damage
-        );
-
-        vignette.intensity.value = Mathf.Lerp(
-            minIntensity,
-            currentMaxIntensity,
-            blink
-        );
     }
+
+    private IEnumerator BlinkVignette()
+    {
+        while(healthPercentage <= 0.5f)
+        {
+            float damage = 1f - (healthPercentage / 0.5f);
+            float currentBlinkSpeed = Mathf.Lerp(1f, 4f, damage);
+            float blink = Mathf.PingPong(Time.time * currentBlinkSpeed, 1f);
+            float currentMaxIntensity = Mathf.Lerp(minIntensity, maxIntensity, damage);
+            vignette.intensity.value = Mathf.Lerp(minIntensity, currentMaxIntensity, blink);
+            yield return null;
+        }
+        blinkCoroutine = null;
+
+    }
+
+
 }

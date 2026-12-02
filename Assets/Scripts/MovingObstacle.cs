@@ -15,4 +15,9 @@ public class MovingObstacle : MonoBehaviour
             .SetDelay(Random.Range(1F,2F));
     }
 
+    private void OnDestroy()
+    {
+        transform.DOKill();
+    }
+
 }
