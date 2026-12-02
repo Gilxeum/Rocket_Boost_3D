@@ -41,7 +41,7 @@ public class GameSceneManager : MonoBehaviour
         pauseMenu.SetActive(false);
     }
 
-    public void LoadScene(string sceneName)
+    public void LoadnextLevel(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
     }

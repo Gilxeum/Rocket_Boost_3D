@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -61,6 +63,7 @@ public class CollisionManager : MonoBehaviour
                 break;
             case "LandingPad":
                 ManageCollision(landingAudioClip,landingParticleSystem);
+                StartCoroutine(NextLevel());
                 break;
             case "Explosion":
                 if (canTakeDamage)
@@ -83,6 +86,24 @@ public class CollisionManager : MonoBehaviour
             default:
                 break;
         }
+    }
+
+    private IEnumerator NextLevel()
+    {
+        yield return new WaitForSeconds(3f);
+        char numeroNivel = SceneManager.GetActiveScene().name[SceneManager.GetActiveScene().name.Length - 1];
+        string siguienteNivel = "Level" + (int.Parse(numeroNivel.ToString())+1).ToString();
+        Debug.Log("Next level: " + siguienteNivel);
+        if (SceneManager.GetActiveScene().name != "Level3")
+        {
+            PlayerPrefs.SetInt("UnlockedLevel", int.Parse(numeroNivel.ToString()) + 1);
+            GameSceneManager.Instance.LoadnextLevel(siguienteNivel);
+        }
+        else
+        {
+            GameSceneManager.Instance.LoadnextLevel("Menu");
+        }
+
     }
 
     /// <summary>
